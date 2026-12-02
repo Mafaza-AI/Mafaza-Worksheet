@@ -63,6 +63,10 @@ label.f{display:flex;flex-direction:column;gap:2px;font-weight:600;cursor:defaul
 .vmsg{margin:0;padding:0 22px;text-align:center;color:#9fb6d8;font:400 14px/1.5 Nunito,system-ui,sans-serif}
 #vp[data-s="s"] .vbox,#vp:not([data-s="s"]) .vst{display:none}#vp[data-s="m"] .vf{display:none}
 @media print{#vp{display:none!important}}
+.ar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0}.ar>label{flex:1;min-width:0;padding:5px 0}
+.cn{width:72px!important;margin:0!important;padding:4px 6px!important;flex:none;text-align:center;font:600 15px Nunito,system-ui,sans-serif;color:#fff;background:#0c101e;border:2px solid var(--line);border-radius:10px}.cn:focus{border-color:var(--blue)}.cn::-webkit-inner-spin-button{opacity:1;height:22px}
+label.ai{display:flex;gap:8px;align-items:center;font-weight:600;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px}.aib{margin-bottom:10px}.aib .hint{margin:4px 2px 0}.aib .hint:empty{display:none}
+#mt{min-height:150px;margin:10px 0 6px}.mst{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:13px;margin-bottom:8px}
 .out{background:var(--out);border:2px dashed var(--blue);border-radius:18px;padding:14px;margin-top:18px}
 .out h2{font:600 20px Fredoka,system-ui,sans-serif;margin:0 0 8px}
 textarea{width:100%;min-height:340px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
@@ -94,9 +98,19 @@ button.alt{background:#0c101e;color:#fff;border-color:#26304a}
 <label class="f">Usia &amp; Kesulitan<select id="usia"></select></label>
 </fieldset>
 
+<fieldset id="mtsec"><legend>Materi Sumber (opsional)</legend>
+<p class="hint">Tempel materi dari buku, modul ajar, atau dokumen Anda, atau unggah file. Prompt akan meminta AI memakai materi ini sebagai dasar isi worksheet.</p>
+<div class="bar"><button id="mfb" type="button">Unggah file (DOCX, PDF, TXT)</button><button class="alt" id="mdel" type="button">Hapus materi</button><input type="file" id="mf" accept=".docx,.pdf,.txt" hidden></div>
+<textarea id="mt" placeholder="Tempel teks materi di sini, mis. ringkasan bab, definisi, rumus, atau bacaan..." aria-label="Materi sumber"></textarea>
+<div class="mst"><span id="mfn"></span><span id="mmode"></span></div>
+<label><input type="checkbox" id="mlamp"> Saya akan melampirkan file materi langsung ke AI (isi tidak perlu disisipkan di prompt)</label>
+<p class="hint">Teks dibaca langsung di browser Anda dan tidak dikirim ke mana pun oleh situs ini. Agar prompt tidak terlalu panjang, hanya sekitar 3.000 karakter pertama yang disisipkan; ringkas dulu materi yang panjang. File .doc lama belum didukung; simpan sebagai .docx.</p>
+</fieldset>
+
 <fieldset><legend>Jenis Aktivitas</legend>
+<div class="aib"><label class="ai"><input type="checkbox" id="aia"> Jenis Aktivitas Rekomendasi AI</label><p class="hint" id="aih"></p></div>
 <div class="grid" id="akt"></div>
-<div class="oth"><label><input type="checkbox" id="akl"> Lainnya:</label><input type="text" id="akx" placeholder="Ketik jenis aktivitas lain..." aria-label="Aktivitas lainnya"></div>
+<div class="oth ar" data-n="Lainnya"><label><input type="checkbox" id="akl"> Lainnya:</label><input type="text" id="akx" placeholder="Ketik jenis aktivitas lain..." aria-label="Aktivitas lainnya"><input type="number" class="cn" id="akc" min="1" max="30" value="1" hidden aria-label="Jumlah Lainnya"></div>
 </fieldset>
 
 <fieldset id="cgsec" hidden><legend>Generator Kode (hasil pasti benar)</legend>
@@ -114,32 +128,34 @@ button.alt{background:#0c101e;color:#fff;border-color:#26304a}
 </fieldset>
 
 <fieldset><legend>Pengaturan Halaman</legend>
+<div class="aib"><label class="ai"><input type="checkbox" id="aip"> Pengaturan Halaman Rekomendasi AI</label><p class="hint" id="aiph"></p></div>
 <h3 class="sh">Gaya Halaman</h3>
-<select id="gy" aria-label="Gaya halaman"><option value="p">Polos: hitam-putih, garis tebal, hemat tinta</option><option value="b" selected>Berhias: border warna-warni, ilustrasi full color</option></select>
-<div class="sel on" id="blk">
+<select id="gy" aria-label="Gaya halaman"><option value="">Pilih gaya halaman...</option><option value="p">Polos: hitam-putih, garis tebal, hemat tinta</option><option value="b">Berhias: border warna-warni, ilustrasi full color</option></select>
+<div class="sel" id="blk">
 <p class="hint">Blok yang dipakai (lengkap di halaman Profil Tokoh; Contoh Warna juga di halaman Mewarnai):</p>
-<label><input type="checkbox" class="bl" value="Contoh Warna (gambar contoh + palet 5-7 titik warna)" checked> Contoh Warna</label>
-<label><input type="checkbox" class="bl" value="Fakta Unik (4-5 kotak info beraksen warna)" checked> Fakta Unik</label>
-<label><input type="checkbox" class="bl" value="Hal-Hal Penting (3-6 kartu bergambar + 1 kalimat pendek)" checked> Hal-Hal Penting</label>
-<label><input type="checkbox" class="bl" value="Cerita Singkat (4-5 kalimat sesuai usia + ilustrasi)" checked> Cerita Singkat</label>
+<label><input type="checkbox" class="bl" value="Contoh Warna (gambar contoh + palet 5-7 titik warna)"> Contoh Warna</label>
+<label><input type="checkbox" class="bl" value="Fakta Unik (4-5 kotak info beraksen warna)"> Fakta Unik</label>
+<label><input type="checkbox" class="bl" value="Hal-Hal Penting (3-6 kartu bergambar + 1 kalimat pendek)"> Hal-Hal Penting</label>
+<label><input type="checkbox" class="bl" value="Cerita Singkat (4-5 kalimat sesuai usia + ilustrasi)"> Cerita Singkat</label>
 </div>
 <h3 class="sh">Gaya Ilustrasi</h3>
-<select id="gi" aria-label="Gaya ilustrasi"><option value="chibi" selected>Kartun Chibi (bawaan)</option><option value="flat">Flat Vector</option><option value="air">Watercolor (cat air)</option><option value="krayon">Krayon / Pensil Warna</option><option value="td">Kartun 3D Lembut</option></select>
+<select id="gi" aria-label="Gaya ilustrasi"><option value="">Pilih gaya ilustrasi...</option><option value="chibi">Kartun Chibi</option><option value="flat">Flat Vector</option><option value="air">Watercolor (cat air)</option><option value="krayon">Krayon / Pensil Warna</option><option value="td">Kartun 3D Lembut</option></select>
 <h3 class="sh">Kolom Identitas</h3>
-<select id="idn" aria-label="Kolom identitas"><option value="Tanpa kolom">Tanpa kolom</option><option value="Nama">Nama</option><option value="Nama &amp; Kelas">Nama &amp; Kelas</option><option value="Nama, Kelas &amp; Tanggal" selected>Nama, Kelas &amp; Tanggal</option></select>
+<select id="idn" aria-label="Kolom identitas"><option value="">Pilih kolom identitas...</option><option value="Tanpa kolom">Tanpa kolom</option><option value="Nama">Nama</option><option value="Nama &amp; Kelas">Nama &amp; Kelas</option><option value="Nama, Kelas &amp; Tanggal">Nama, Kelas &amp; Tanggal</option></select>
 <h3 class="sh">Branding</h3>
-<select id="br" aria-label="Branding"><option value="n" selected>Tidak</option><option value="y">Ya</option></select>
+<select id="br" aria-label="Branding"><option value="">Pilih branding...</option><option value="n">Tidak</option><option value="y">Ya</option></select>
 <div class="sel" id="brb"><input type="text" id="brt" placeholder="Teks branding, mis. “Kelas Ceria – Bu Sari”"></div>
 <h3 class="sh">Bundling</h3>
-<select id="bd" aria-label="Bundling"><option value="n" selected>Tidak: jumlah halaman = jumlah aktivitas</option><option value="y">Ya: paket sampul + halaman isi</option></select>
+<select id="bd" aria-label="Bundling"><option value="">Pilih bundling...</option><option value="n">Tidak: satu halaman per jenis aktivitas</option><option value="y">Ya: paket sampul + halaman isi</option></select>
 <div class="sel" id="bdb">
-<label class="f">Jumlah halaman isi<input type="number" id="jml" min="1" max="30" value="5"></label>
+<label class="f">Jumlah halaman isi<input type="number" id="jml" min="1" max="30" placeholder="Otomatis"></label>
+<p class="hint" id="jmh"></p>
 <label><input type="checkbox" id="kunci"> Sertakan kunci jawaban untuk guru/orang tua</label>
 </div>
 </fieldset>
 
 <fieldset><legend>Pengaturan Cetak</legend>
-<label class="f">Posisi halaman<select id="or"><option value="p">Potret (Vertikal)</option><option value="l">Lanskap (Horizontal)</option></select></label>
+<label class="f">Posisi halaman<select id="or"><option value="">Pilih posisi halaman...</option><option value="p">Potret (Vertikal)</option><option value="l">Lanskap (Horizontal)</option></select></label>
 <label class="f">Ukuran kertas<select id="kz"></select></label>
 <div class="pv"><div id="pvb"></div><div><b id="pvt"></b><br><span id="pvd"></span></div></div>
 <p class="hint">Ukuran ini dipakai di setiap prompt halaman. Ukuran cetak presisi tetap dikunci saat layout final di software desain.</p>
@@ -151,10 +167,10 @@ button.alt{background:#0c101e;color:#fff;border-color:#26304a}
 <script>
 const AK=["Belajar Huruf (tracing + lingkari gambar berawalan huruf)","Berhitung (hitung gambar, tulis jumlah)","Mengenal Bentuk (tarik garis benda ke bentuk)","Mewarnai (line art besar)","Labirin / Puzzle","Aktivitas Sains (urutkan tahap 1-4)","Jigsaw & Konstruksi (gunting-tempel)","Mencocokkan Angka (tracing + tarik garis)","Mencocokkan Huruf (besar-kecil)","Soal Tematik (emosi/karakter)","Teka-Teki Logika (memilah, mana yang beda)","Kreativitas & Seni (lengkapi gambar)","Koding (ikuti panah)","Menghubungkan Titik","Mencari Perbedaan","Menebalkan Garis","Pola & Urutan","Mengenal Warna","Besar & Kecil","Tambah & Kurang","Menulis Kata","Susun Kata","Cari Kata","Teka-Teki Silang","Cocokkan Bayangan","Menggunting Garis","Kerajinan Tangan","Benar atau Salah","Urutkan Cerita","Mengenal Waktu","Menggambar Kotak","Profil Tokoh (layout lengkap)"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$("#akt").innerHTML=AK.map((a,i)=>`<label><input type="checkbox" class="ak" value="${a}" ${i==3?"checked":""}> ${a.split(" (")[0]}</label>`).join("");
+$("#akt").innerHTML=AK.map(a=>{const n=a.split(" (")[0];return `<div class="ar" data-n="${n}"><label><input type="checkbox" class="ak" value="${a}"> ${n}</label><input type="number" class="cn" min="1" max="30" value="1" hidden aria-label="Jumlah ${n}"></div>`}).join("");
 const val=n=>{const e=document.getElementById(n);return e?e.value:(document.querySelector(`input[name=${n}]:checked`)||{}).value};
 const AGE=[{l:"PAUD 3-4 tahun",d:"gambar besar, hanya 1 instruksi pendek, tanpa membaca, garis tracing sangat tebal",n:3,p:2,b:"3+",u:"PAUD (3+)",o:"PAUD (3–4 th)"},{l:"TK A 4-5 tahun",d:"angka 1-5, huruf besar, kalimat maksimal 6 kata",n:5,p:3,b:"4+",u:"TK (4+)",o:"TK A (4–5 th)"},{l:"TK B 5-6 tahun",d:"angka 1-10, huruf besar dan kecil, kalimat maksimal 10 kata",n:10,p:5,b:"5+",u:"TK (5+)",o:"TK B (5–6 th)"},{l:"SD kelas 1-2 (6-8 tahun)",d:"angka sampai 100, kalimat pendek, soal isian singkat",n:20,p:6,b:"6+",u:"SD (6+)",o:"SD kelas 1–2 (6–8 th)"}];
-$("#usia").innerHTML=AGE.map((a,i)=>`<option${i==2?" selected":""}>${a.o}</option>`).join("");
+$("#usia").innerHTML='<option value="">Pilih kelas & usia...</option>'+AGE.map(a=>`<option>${a.o}</option>`).join("");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const ACT=[
 c=>({t:"Belajar Huruf "+c.L,x:[`Tebalkan huruf ${c.L}.`,`Lingkari gambar berawalan huruf ${c.L}.`],d:`atas: huruf besar "${c.L}"${c.A>1?` dan huruf kecil "${c.L.toLowerCase()}"`:""} sangat besar dengan 2 baris tracing putus-putus tebal. Bawah: 6 gambar kartun bertema ${c.T}, sebagian berawalan ${c.L}, sebagian tidak, untuk dilingkari. Tanpa tulisan di bawah gambar.`}),
@@ -201,46 +217,66 @@ return{t:"Profil "+c.T,x,d:p.join(" ")}};
 ACT[31]=prof;
 AK.push("Lainnya");ACT[32]=c=>{const k=$("#akx").value.trim()||"[isi aktivitas]";return{t:k,x:[],d:`aktivitas "${k}" bertema ${c.T}, dirancang sesuai usia: area kerja besar, gambar pendukung bertema, dan kotak jawaban atau garis tulis seperlunya.`}};
 const PAPER={A4:[21,29.7],F4:[21.5,33],Letter:[21.6,27.9],Square:[21,21]},fmt=n=>n.toFixed(1).replace(".",",");
-$("#kz").innerHTML=Object.entries(PAPER).map(([k,[w,h]])=>`<option value="${k}">${k} (${fmt(w)} × ${fmt(h)} cm)</option>`).join("");
+$("#kz").innerHTML='<option value="">Pilih ukuran kertas...</option>'+Object.entries(PAPER).map(([k,[w,h]])=>`<option value="${k}">${k} (${fmt(w)} × ${fmt(h)} cm)</option>`).join("");
 let PG=[],RV={};
 const GI={chibi:"kartun chibi ceria, garis tepi tegas, mata besar, ramah anak",flat:"flat vector, bentuk geometris sederhana, warna solid cerah tanpa gradasi, garis tepi tipis, ramah anak",air:"cat air (watercolor) lembut, warna pastel transparan, tepi organik, tekstur kertas halus, ramah anak",krayon:"krayon dan pensil warna, goresan tangan hangat, tekstur kertas, ramah anak",td:"kartun 3D lembut, bentuk bulat menggemaskan, pencahayaan lembut, warna cerah, ramah anak"};
 const CGT={"Labirin / Puzzle":"maze","Cari Kata":"ws","Teka-Teki Silang":"cw"};
 const VARS=["PERBAIKAN: ejaan teks harus persis seperti daftar teks di atas, jangan menambah atau mengubah tulisan. Sederhanakan latar, perbesar huruf, garis lebih tebal.","VARIASI: ubah komposisi dan posisi elemen, ganti gambar pendukung dengan benda lain yang masih bertema sama, tetap pakai teks dan tata letak yang sama.","VARIASI: kurangi jumlah elemen, beri ruang kosong lebih lega, area kerja lebih besar, tanpa hiasan yang ramai.","VARIASI: gunakan hanya judul dan instruksi sebagai teks di gambar, semua teks lain dihilangkan; huruf sangat besar dan tebal."];
 function build(){
 const po=val("gy")=="p",bl=po?[]:$$(".bl:checked").map(x=>x.value.split(" (")[0]);
-const A=$("#usia").selectedIndex,a=AGE[A];
+const ai=$("#usia").selectedIndex-1,A=ai<0?2:ai,a=AGE[A];
 const T=$("#tm").value=="__own"?($("#tema").value.trim()||"[isi tema]"):($("#tm").value||"[pilih tema]");
 if(document.activeElement.id=="akx"&&$("#akx").value.trim())$("#akl").checked=true;
 const ak=$$(".ak:checked").map(x=>AK.indexOf(x.value));if($("#akl").checked)ak.push(32);
 const br=val("br")=="y"?($("#brt").value.trim()||"[isi teks branding]"):"";
 const bd=val("bd")=="y",jml=Math.max(1,+$("#jml").value||1),brn=br,kunci=bd&&$("#kunci").checked;
 const iv=$("#idn").value;
-const idTx=iv=="Tanpa kolom"?[]:["Nama : ........"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]);
+const idTx=!iv||iv=="Tanpa kolom"?[]:["Nama : ........"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]);
 const idt=idTx.length?`Kolom identitas di kiri atas: kotak bulat berbingkai biru dengan avatar kartun kecil, berisi teks ${idTx.map(s=>`"${s}"`).join(" dan ")}.`:"Tanpa kolom identitas.";
 const gaya=po?"Hitam-putih line art, garis tebal, tanpa warna isi, latar putih bersih, hemat tinta.":"Border warna-warni di tepi halaman, ilustrasi full color cerah, hiasan awan, rumput hijau, dan bunga putih di pinggir; area aktivitas tetap putih bersih agar mudah ditulis.";
 const kz=PAPER[$("#kz").value]?$("#kz").value:"A4",pk=[kz,...PAPER[kz]],sq=pk[0]=="Square",ls=$("#or").value=="l"&&!sq,[pw,ph]=ls?[pk[2],pk[1]]:[pk[1],pk[2]],f1=fmt,PZ=`${pk[0]} ${sq?"persegi":ls?"landscape (horizontal)":"portrait (vertikal)"} (${f1(pw)} × ${f1(ph)} cm, rasio lebar:tinggi ${(pw/ph).toFixed(2)}:1)`;
-{const sc=84/Math.max(pw,ph),b=$("#pvb");b.style.width=pw*sc+"px";b.style.height=ph*sc+"px";$("#pvt").textContent=sq?"Square · Persegi":`${pk[0]} · ${ls?"Lanskap (horizontal)":"Potret (vertikal)"}`;$("#pvd").textContent=`${f1(pw)} × ${f1(ph)} cm · rasio ${(pw/ph).toFixed(2)}:1`}
+{const sc=84/Math.max(pw,ph),b=$("#pvb");b.style.width=pw*sc+"px";b.style.height=ph*sc+"px";$("#pvt").textContent=sq?"Square · Persegi":`${pk[0]} · ${ls?"Lanskap (horizontal)":"Potret (vertikal)"}`;if(!$("#kz").value||(!$("#or").value&&!sq))$("#pvt").textContent+=" (bawaan)";$("#pvd").textContent=`${f1(pw)} × ${f1(ph)} cm · rasio ${(pw/ph).toFixed(2)}:1`}
+const mx=$("#mt").value.trim(),mlamp=$("#mlamp").checked,mline=mlamp?"MATERI SUMBER: pengguna melampirkan file materi bersama prompt ini; jadikan sebagai dasar isi soal, kata, angka, dan konten gambar; jangan mengarang di luar materi.":mx?`MATERI SUMBER (jadikan dasar isi soal, kata, angka, dan konten gambar; jangan mengarang di luar materi):
+${mx.slice(0,3000)}${mx.length>3000?" ... (dipotong, hanya 3.000 karakter pertama)":""}`:"",mlk=mx||mlamp?" Isi soal, kata, dan angka di dalam aktivitas diambil dari materi sumber dan harus akurat.":"";
 const foot=br?`Footer: ${po?"tulisan kecil":"papan kayu kecil"} di bagian bawah halaman bertuliskan "${br}".`:"";
 const wrap=(body,tx)=>`Buat SATU gambar lembar kerja anak, halaman kertas ${PZ}, siap cetak, margin aman 1 cm. Sesuaikan tata letak dengan bentuk dan orientasi halaman.
-Tema: ${T}. Usia: ${a.l} (${a.d}).
-Gaya ilustrasi (konsisten di semua halaman): ${GI[$("#gi").value]}. ${po?"Terapkan gaya karakter itu sebagai line art hitam-putih. ":""}${gaya}
+Tema: ${T}. Usia: ${ai<0?"[pilih usia]":`${a.l} (${a.d})`}.
+${mline}
+Gaya ilustrasi (konsisten di semua halaman): ${GI[$("#gi").value||"chibi"]}. ${po?"Terapkan gaya karakter itu sebagai line art hitam-putih. ":""}${gaya}
 ${idt}
 ${body}
 ${foot}
-Teks yang boleh muncul di gambar (Bahasa Indonesia baku, ejaan persis seperti tertulis, huruf besar dan mudah dibaca, jangan menambah tulisan lain): ${tx.map(s=>`"${s}"`).join(" ; ")}`.replace(/\n\n/g,"\n");
+Teks yang boleh muncul di gambar (Bahasa Indonesia baku, ejaan persis seperti tertulis, huruf besar dan mudah dibaca, jangan menambah tulisan lain): ${tx.map(s=>`"${s}"`).join(" ; ")}${mlk}`.replace(/\n\n/g,"\n");
 const pages=[];
-const add=(title,body,tx,cg)=>pages.push({title,cg,text:wrap(body,[...tx,...idTx,...(br?[br]:[])])});
+const add=(title,body,tx,cg)=>pages.push({title,cg,text:wrap(body,[...new Set([...tx,...idTx,...(br?[br]:[])])])});
 const lt=T.replace(/[^A-Za-z]/g,"").toUpperCase()||"A";
-const list=ak.length?(bd?Array.from({length:jml},(_,i)=>[ak[i%ak.length],Math.floor(i/ak.length)]):ak.map(i=>[i,0])):[];
+const CNT={};$$(".ar").forEach(r=>{CNT[r.dataset.n]=Math.max(1,Math.min(30,Math.round(+r.querySelector(".cn").value)||1))});
+const types=ak.map(i=>{const nm=AK[i].split(" (")[0];return{i,nm,n:CNT[nm]||1}}),blocks=[];
+types.forEach(t=>{for(let k=0;k<t.n;k++)blocks.push({i:t.i,nm:t.nm,v:k})});
+const B=blocks.length,req=Math.round(+$("#jml").value)||0,P=!B?0:bd?Math.min(Math.max(req||Math.max(types.length,Math.ceil(B/5)),1),B):types.length;
+let groups=[];if(bd&&B){const base=Math.floor(B/P),ex=B%P;let o=0;for(let g=0;g<P;g++){const z=base+(g<ex?1:0);groups.push(blocks.slice(o,o+z));o+=z}}else groups=types.map(t=>blocks.filter(b=>b.i==t.i));
+$("#jmh").textContent=B?`${B} aktivitas \u2192 ${P} halaman isi${bd&&req>B?` (maksimal ${B})`:""}`:"";
 if(bd){const ben=["Mengenal "+T,"Melatih Motorik","Menambah Pengetahuan","Menumbuhkan Kreativitas"],tt="Lembar Kerja "+T,bj="Untuk Anak Usia "+a.u;
 add("Sampul",`HALAMAN SAMPUL: judul "${tt}" di papan kayu dengan pita; lencana usia "${bj}"; ilustrasi tokoh atau tema ${T} besar di tengah; kolom nama; 4 ikon manfaat berjajar di bawah dengan label ${ben.map(s=>`"${s}"`).join(", ")}; ${brn?`logo brand di kanan atas bertuliskan "${brn}"`:"tanpa logo brand"}.`,[tt,bj,...ben,...(brn?[brn]:[])])}
-list.forEach(([i,v])=>{const c={T,A,a,po,bl,v,L:lt[v%lt.length]},r=ACT[i](c),nm=AK[i].split(" (")[0],cg=CGT[nm];if(cg)r.d=`halaman bingkai untuk ${nm}: judul besar, instruksi, kolom identitas, dan satu kotak putih kosong besar (sekitar 70% halaman) di tengah yang DIBIARKAN KOSONG tanpa gambar puzzle apa pun, karena isinya dibuat terpisah dengan generator kode. Hiasan hanya di pinggir halaman bertema ${c.T}.`;
-add(nm+(v?` (variasi ${v+1})`:""),`HALAMAN: ${r.t}. Tata letak: ${r.d}${v?" Gunakan gambar, susunan, dan huruf atau angka yang berbeda dari halaman sebelumnya.":""}`,[r.t,...r.x],cg)});
-if(kunci&&list.length)add("Kunci Jawaban",`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua"; kisi miniatur ${list.length} halaman isi bernomor, jawaban ditandai ${po?"garis tebal":"warna merah"}: ${list.map(([i],n)=>`Halaman ${n+1} (${AK[i].split(" (")[0]})`).join("; ")}. Halaman tanpa jawaban pasti (mewarnai, kreativitas) cukup diberi tulisan "bebas".`,["Kunci Jawaban","Untuk Guru dan Orang Tua",...list.map((_,n)=>"Halaman "+(n+1)),"bebas"]);
+const kk=[],need=[];
+groups.forEach((g,gi)=>{const pn=pages.length+1;
+const secs=g.map((b,si)=>{const c={T,A,a,po,bl,v:b.v,L:lt[b.v%lt.length],R:rng(hash(b.nm+"|"+T+"|"+gi+"|"+si))};let r=ACT[b.i](c);if(SP[b.nm])r={...r,...SP[b.nm](c)};
+const cg=CGT[b.nm];if(cg)r.d=`kotak putih kosong yang DIBIARKAN KOSONG tanpa gambar puzzle apa pun (isi ${b.nm} dibuat terpisah dengan generator kode); hiasan hanya di pinggir bertema ${T}`;return{b,r,cg}});
+const names=[...new Set(secs.map(s=>s.b.nm))];let title,body,tx;
+if(secs.length==1){const{b,r}=secs[0];title=b.nm+(b.v?` (variasi ${b.v+1})`:"");body=`HALAMAN: ${r.t}. Tata letak: ${r.d}${b.v?" Gunakan gambar, susunan, dan huruf atau angka yang berbeda dari halaman sebelumnya.":""}`;tx=[r.t,...r.x]}
+else{title=names.length==1?`${names[0]} (${secs.length} set)`:"Aneka Latihan";const tt=names.length==1?secs[0].r.t:"Aneka Latihan";
+body=`HALAMAN GABUNGAN (${secs.length} bagian): bagi halaman menjadi ${secs.length} bagian bernomor yang rapi, seimbang, dan tidak saling menimpa; ukuran tiap bagian disesuaikan agar semua muat dan tetap jelas serta mudah dikerjakan anak. Judul halaman: "${tt}". Isi tiap bagian berbeda satu sama lain:\n${secs.map((s,k)=>`Bagian ${k+1} - ${s.r.t}: ${s.r.d}`).join("\n")}`;
+tx=[tt,...new Set(secs.flatMap(s=>[s.r.t,...s.r.x])),...secs.map((_,k)=>String(k+1))]}
+const cg=(secs.find(s=>s.cg)||{}).cg;
+secs.forEach((s,k)=>{const sec=secs.length>1?k+1:0;if(s.r.k)kk.push({pn,sec,nm:s.b.nm,k:s.r.k});else if(!FREE.has(s.b.nm))need.push(`Halaman ${pn} (${s.b.nm})`)});
+add(title,body,tx,cg)});
+if(kunci&&B){const L=kk.map(x=>`Halaman ${x.pn}${x.sec?` bagian ${x.sec}`:""}, ${x.nm}: ${x.k}`),note=need.length?`Jawaban aktivitas berikut bergantung pada gambar yang dihasilkan AI, jadi tidak ditulis di kunci ini: ${[...new Set(need)].join(", ")}. Setelah halamannya jadi, lampirkan gambarnya ke AI dan minta kunci jawabannya. Untuk Labirin, Cari Kata, dan Teka-Teki Silang, centang Tampilkan kunci jawaban di Generator Kode.`:"";
+add("Kunci Jawaban",L.length?`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua". Susun rapi per halaman dengan huruf jelas, ${po?"jawaban ditebalkan":"jawaban berwarna merah"}. Tulis persis jawaban berikut tanpa mengubah angka atau urutannya:\n${L.join("\n")}`:`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua". Tidak ada jawaban tetap yang bisa ditulis otomatis; lampirkan gambar halaman yang sudah jadi bersama prompt ini, tulis jawaban hanya bila yakin dari gambar, selain itu tulis "periksa manual".`,["Kunci Jawaban","Untuk Guru dan Orang Tua",...L,...(L.length?[]:["periksa manual"])]);
+if(note)pages[pages.length-1].note=note}
 pages.forEach((p,i)=>{if(RV[i])p.text+=`\nCOBA LAGI (percobaan ke-${RV[i]+1}): ${VARS[(RV[i]-1)%VARS.length]}`});
 PG=pages;
 $("#cnt").textContent=pages.length?`${pages.length} prompt: 1 prompt = 1 halaman. Salin satu per satu.`:"Pilih minimal satu jenis aktivitas.";
-$("#cards").innerHTML=pages.map((p,i)=>`<div class="pg"><h3>Halaman ${i+1}: ${esc(p.title)}</h3><textarea readonly rows="8" aria-label="Prompt halaman ${i+1}">${esc(p.text)}</textarea><button data-i="${i}">Salin halaman ${i+1}</button> <button class="alt" data-r="${i}">Prompt ini gagal, coba lagi</button>${p.cg?`<p class="note">Aktivitas ini lebih akurat dibuat dengan kode (hasil pasti benar). Prompt di atas hanya membuat bingkai halamannya. <button class="alt" data-cg="${p.cg}">Buka Generator Kode</button></p>`:""}</div>`).join("")}
+$("#cards").innerHTML=pages.map((p,i)=>`<div class="pg"><h3>Halaman ${i+1}: ${esc(p.title)}</h3><textarea readonly rows="8" aria-label="Prompt halaman ${i+1}">${esc(p.text)}</textarea><button data-i="${i}">Salin halaman ${i+1}</button> <button class="alt" data-r="${i}">Prompt ini gagal, coba lagi</button>${p.cg?`<p class="note">Aktivitas ini lebih akurat dibuat dengan kode (hasil pasti benar). Prompt di atas hanya membuat bingkai halamannya. <button class="alt" data-cg="${p.cg}">Buka Generator Kode</button></p>`:""}${p.note?`<p class="note">${esc(p.note)}</p>`:""}</div>`).join("")}
 let CN=0;try{CN=+localStorage.getItem("wg_cnt")||0}catch(e){}
 const shw=()=>{$("#cn").textContent=CN.toLocaleString("id-ID")},bump=n=>{CN+=n;try{localStorage.setItem("wg_cnt",CN)}catch(e){}shw()};
 const cpy=async(t,n,btn)=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
@@ -252,12 +288,10 @@ const allTxt=()=>PG.map((p,i)=>`===== HALAMAN ${i+1}: ${p.title} =====\n${p.text
 $("#cards").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i)cpy(PG[+b.dataset.i].text,1,b);else if(b.dataset.r){const i=+b.dataset.r;RV[i]=(RV[i]||0)+1;build()}else if(b.dataset.cg)openCG(b.dataset.cg)};
 $("#cp").onclick=()=>cpy(allTxt(),PG.length,$("#cp"));
 $("#dl").onclick=()=>{const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(allTxt());a.download="prompt-worksheet.txt";a.click();bump(PG.length)};
-document.addEventListener("input",()=>{RV={};cgSync();$("#tb").classList.toggle("on",$("#tm").value=="__own");$("#blk").classList.toggle("on",val("gy")=="b");$("#brb").classList.toggle("on",val("br")=="y");$("#bdb").classList.toggle("on",val("bd")=="y");build()});
-build();shw();
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function frame(title,ins,inner,iw,ih){let[w,h]=PAPER[$("#kz").value]||PAPER.A4;if($("#or").value=="l"&&$("#kz").value!="Square")[w,h]=[h,w];
 const W=w*100,H=h*100,po=$("#gy").value=="p",col=po?"#000":"#2f7fd1",iv=$("#idn").value,br=$("#br").value=="y"?$("#brt").value.trim():"";
-const idt=iv=="Tanpa kolom"?"":["Nama : ......................"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]).join("      ");
+const idt=!iv||iv=="Tanpa kolom"?"":["Nama : ......................"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]).join("      ");
 const ah=H-360-(br?190:130),sc=Math.min((W-160)/iw,ah/ih);
 return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}cm" height="${h}cm" viewBox="0 0 ${W} ${H}" font-family="Fredoka,Nunito,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><rect x="40" y="40" width="${W-80}" height="${H-80}" rx="40" fill="none" stroke="${col}" stroke-width="${po?6:14}"/>${idt?`<text x="110" y="130" font-size="36" fill="#000">${esc(idt)}</text>`:""}<text x="${W/2}" y="250" text-anchor="middle" font-size="84" font-weight="700" fill="${col}">${esc(title)}</text><text x="${W/2}" y="315" text-anchor="middle" font-size="38" fill="#000">${esc(ins)}</text><g transform="translate(${(W-iw*sc)/2} ${360+(ah-ih*sc)/2}) scale(${sc})">${inner}</g>${br?`<text x="${W/2}" y="${H-90}" text-anchor="middle" font-size="40" fill="${col}">${esc(br)}</text>`:""}</svg>`}
 function maze(C,Rw,seed,key){const R=rng(seed),g=Array.from({length:Rw},()=>Array.from({length:C},()=>({n:1,e:1,s:1,w:1,v:0}))),D=[[0,-1,"n","s"],[1,0,"e","w"],[0,1,"s","n"],[-1,0,"w","e"]],st=[[0,0]];g[0][0].v=1;
@@ -312,7 +346,6 @@ $("#pst").innerHTML='<option value="">Pilih paket siap pakai...</option>'+(hit.l
 if(keep&&[...$("#pst").options].some(o=>o.value==keep))$("#pst").value=keep;
 $("#pcn").textContent=q.length?`${hit.length} dari ${PS.length} paket cocok`:`${PS.length} paket tersedia`}
 $("#pq").oninput=pstRender;pstRender();
-$("#pst").onchange=()=>{const p=PS[+$("#pst").value];if(!p)return;const[,tm,us,ak,jm,gy]=p;$("#tm").value=tm;$("#usia").selectedIndex=us;$$(".ak").forEach(x=>{x.checked=ak.includes(x.value.split(" (")[0])});$("#akl").checked=false;$("#gy").value=gy||"b";$("#bd").value=jm?"y":"n";if(jm){$("#jml").value=jm;$("#kunci").checked=true}document.dispatchEvent(new Event("input"))};
 let cgKey="";
 const CGN={maze:"Labirin",ws:"Cari Kata",cw:"Teka-Teki Silang"};
 function cgSync(){const ts=[...new Set($$(".ak:checked").map(x=>CGT[x.value.split(" (")[0]]).filter(Boolean))],sec=$("#cgsec");sec.hidden=!ts.length;if(!ts.length){cgKey="";return}
@@ -327,6 +360,77 @@ function vset(st){vp.dataset.s=st;$("#vz").title=st=="x"?"Kembalikan ukuran":"Pe
 if(!vf.firstChild)vf.innerHTML=OKP?`<iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1" title="Video Tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:VMSG}
 document.addEventListener("securitypolicyviolation",e=>{if(/youtube/.test(e.blockedURI)&&vf.querySelector("iframe"))vf.innerHTML=VMSG});
 $("#vs").onclick=()=>vset("o");$("#vx").onclick=()=>vset("s");$("#vm").onclick=()=>vset(vp.dataset.s=="m"?"o":"m");$("#vz").onclick=()=>vset(vp.dataset.s=="x"||vp.dataset.s=="m"?"o":"x");
+
+/* ===== Kunci jawaban akurat: nilai ditentukan di prompt ===== */
+const sh=(R,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ri=(R,a,b)=>a+Math.floor(R()*(b-a+1)),hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.charCodeAt(0))>>>0;return h};
+const mp=(R,arr,lab)=>{const o=sh(R,arr.map((_,i)=>i));return{L:arr,Rg:o.map(i=>arr[i]),k:arr.map((x,i)=>`${i+1}) ${lab(x)} \u2192 kanan ${o.indexOf(i)+1}`).join("; ")}};
+const COL=["merah","kuning","biru","hijau","oranye","ungu","cokelat"],SHP=["lingkaran","persegi","segitiga","persegi panjang","bintang"],SYM=["bintang","lingkaran","persegi","segitiga","hati"],ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const nums=c=>Math.min(c.a.n,10),seq=c=>[...Array(nums(c))].map((_,i)=>i+1);
+const ORD=c=>{let o;do{o=sh(c.R,[1,2,3,4])}while(o.every((x,i)=>x==i+1));return{d:`4 gambar tahapan berurutan bertema ${c.T} (tahap 1 = awal sampai tahap 4 = akhir) ditampilkan dari kiri ke kanan dalam urutan acak: tahap ${o.join(", ")}; masing-masing dengan kotak nomor kosong di bawahnya. Tanpa teks di gambar.`,k:`kiri ke kanan: ${o.join(", ")}`}};
+const SP={
+"Berhitung":c=>{const v=sh(c.R,seq(c)).slice(0,3);return{d:`3 baris; baris 1 berisi TEPAT ${v[0]} gambar ${c.T}, baris 2 TEPAT ${v[1]}, baris 3 TEPAT ${v[2]} (jumlah harus persis dan gambar tidak saling menumpuk), dengan satu kotak kosong besar di kanan tiap baris untuk menulis jumlah.`,k:`baris 1 = ${v[0]}, baris 2 = ${v[1]}, baris 3 = ${v[2]}`}},
+"Tambah & Kurang":c=>{const q=c.A<2?2:4,mx=Math.max(3,nums(c)),d=[],k=[];for(let n=0;n<q;n++){if(c.A>1&&n%2==1){const x=ri(c.R,2,mx),y=ri(c.R,1,x-1);d.push(`soal ${n+1}: ${x} gambar ${c.T}, ${y} di antaranya dicoret, sisa = kotak jawaban kosong`);k.push(`${n+1}) ${x-y}`)}else{const x=ri(c.R,1,mx-1),y=ri(c.R,1,mx-x);d.push(`soal ${n+1}: ${x} gambar ${c.T} + ${y} gambar ${c.T} = kotak jawaban kosong`);k.push(`${n+1}) ${x+y}`)}}return{d:`${q} soal bergambar (jumlah gambar harus tepat): ${d.join("; ")}.`,k:k.join(", ")}},
+"Mencocokkan Angka":c=>{const n=sh(c.R,seq(c)).slice(0,c.a.p).sort((x,y)=>x-y),m=mp(c.R,n,x=>"angka "+x);return{d:`kolom kiri (atas ke bawah): angka ${m.L.join(", ")} bergaris tracing putus-putus tebal; kolom kanan (atas ke bawah): kelompok gambar ${c.T} berjumlah TEPAT ${m.Rg.join(", ")}; titik penghubung di kedua sisi.`,k:m.k}},
+"Mencocokkan Huruf":c=>{const l=sh(c.R,[...ABC]).slice(0,c.a.p).sort(),m=mp(c.R,l,x=>"huruf "+x);return{d:`${l.length} pasang: kolom kiri (atas ke bawah) huruf besar ${m.L.join(", ")}; kolom kanan (atas ke bawah) huruf kecil ${m.Rg.map(x=>x.toLowerCase()).join(", ")}; titik penghubung; hiasan kecil bertema ${c.T}.`,k:m.k}},
+"Mengenal Bentuk":c=>{const p=Math.min(c.a.p,5),m=mp(c.R,sh(c.R,SHP).slice(0,p),x=>"benda berbentuk "+x);return{d:`kolom kiri (atas ke bawah): ${p} benda bertema ${c.T} yang masing-masing JELAS berbentuk ${m.L.join(", ")}; kolom kanan (atas ke bawah): bentuk ${m.Rg.join(", ")} berukuran besar; titik penghubung. Tanpa nama bentuk.`,k:m.k}},
+"Mengenal Warna":c=>{const p=Math.min(c.a.p,5),m=mp(c.R,sh(c.R,COL).slice(0,p),x=>"benda "+x);return{d:`kolom kiri (atas ke bawah): ${p} benda bertema ${c.T} yang berwarna ${m.L.join(", ")}; kolom kanan (atas ke bawah): lingkaran warna ${m.Rg.join(", ")}; titik penghubung. Tanpa nama warna.`,k:m.k}},
+"Cocokkan Bayangan":c=>{const p=Math.min(c.a.p,5),m=mp(c.R,[...Array(p)].map((_,i)=>i+1),x=>"gambar "+x);return{d:`kolom kiri (atas ke bawah): ${p} gambar berwarna bertema ${c.T} yang berbeda-beda (gambar 1 sampai ${p}); kolom kanan (atas ke bawah): ${p} siluet hitam dengan urutan milik gambar ${m.Rg.join(", ")}; titik penghubung.`,k:m.k}},
+"Besar & Kecil":c=>{const r=c.A<2?3:4,d=[],k=[];for(let i=0;i<r;i++){const o=sh(c.R,["besar","sedang","kecil"]);d.push(`baris ${i+1} (kiri ke kanan): ${o.join(", ")}`);k.push(`baris ${i+1}: terbesar = gambar ${o.indexOf("besar")+1}, terkecil = gambar ${o.indexOf("kecil")+1}`)}return{d:`${r} baris; tiap baris berisi 3 gambar ${c.T} berukuran jelas berbeda: ${d.join("; ")}.`,k:k.join("; ")}},
+"Teka-Teki Logika":c=>{const r=c.A<2?3:4,d=[],k=[];for(let i=0;i<r;i++){const p=ri(c.R,1,4);d.push(`baris ${i+1}: gambar ke-${p} (dari kiri) yang berbeda`);k.push(`baris ${i+1} = gambar ke-${p}`)}return{d:`${r} baris; tiap baris berisi 4 gambar ${c.T}, tiga sama dan satu berbeda jelas: ${d.join("; ")}.`,k:k.join(", ")}},
+"Benar atau Salah":c=>{const q=c.A<2?3:4;let b;do{b=Array.from({length:q},()=>c.R()<.5)}while(!b.includes(true)||!b.includes(false));return{d:`${q} gambar situasi sederhana bertema ${c.T} (gambar 1 sampai ${q}, ramah anak): ${b.map((v,i)=>`gambar ${i+1} = ${v?"BENAR (sikap atau cara yang baik)":"SALAH (sikap atau cara yang kurang baik, digambarkan ringan)"}`).join("; ")}; tiap gambar diberi dua kotak kosong (centang dan silang).`,k:b.map((v,i)=>`${i+1} = ${v?"benar":"salah"}`).join(", ")}},
+"Pola & Urutan":c=>{const L=c.A<2?2:3,r=c.A<2?3:4,d=[],k=[];for(let i=0;i<r;i++){const y=sh(c.R,SYM).slice(0,L),q=n=>Array.from({length:n},(_,j)=>y[j%L]);d.push(`baris ${i+1}: ${q(4).join(", ")}, [kosong], [kosong]`);k.push(`baris ${i+1}: ${y[4%L]}, ${y[5%L]}`)}return{d:`${r} baris pola dari gambar kecil yang jelas; tiap baris menampilkan urutan lalu dua kotak kosong untuk dilanjutkan: ${d.join("; ")}.`,k:k.join("; ")}},
+"Urutkan Cerita":ORD,"Aktivitas Sains":ORD};
+const FREE=new Set(["Mewarnai","Kreativitas & Seni","Kerajinan Tangan","Menggunting Garis","Menebalkan Garis","Menghubungkan Titik","Menggambar Kotak","Profil Tokoh","Menulis Kata","Jigsaw & Konstruksi","Lainnya"]);
+/* ===== Rekomendasi AI ===== */
+let curPS=-1;
+const ageIdx=()=>{const i=$("#usia").selectedIndex-1;return i<0?2:i},aia=$("#aia"),aip=$("#aip");
+const RG={"Pahlawan & Tokoh":["Profil Tokoh","Mewarnai","Soal Tematik","Urutkan Cerita","Cari Kata","Teka-Teki Silang"],"Hewan":["Mewarnai","Berhitung","Cocokkan Bayangan","Mencari Perbedaan","Aktivitas Sains","Teka-Teki Logika"],"Tumbuhan & Alam":["Aktivitas Sains","Mewarnai","Pola & Urutan","Berhitung","Menghubungkan Titik"],"Sains & Angkasa":["Aktivitas Sains","Mewarnai","Teka-Teki Logika","Cari Kata","Urutkan Cerita"],"Budaya Indonesia":["Mewarnai","Soal Tematik","Cari Kata","Kreativitas & Seni","Mencari Perbedaan","Teka-Teki Silang"],"Aku & Lingkungan Sekitar":["Soal Tematik","Mewarnai","Urutkan Cerita","Benar atau Salah","Cocokkan Bayangan"],"Kesehatan & Lingkungan":["Soal Tematik","Urutkan Cerita","Benar atau Salah","Mewarnai"],"Profesi & Kendaraan":["Mewarnai","Teka-Teki Logika","Labirin / Puzzle","Cocokkan Bayangan","Mencari Perbedaan"],"Agama & Karakter":["Soal Tematik","Urutkan Cerita","Benar atau Salah","Mewarnai","Kreativitas & Seni"],"Konsep Dasar":["Berhitung","Mengenal Bentuk","Pola & Urutan","Besar & Kecil","Mewarnai"],"Imajinasi":["Kreativitas & Seni","Labirin / Puzzle","Mewarnai","Koding","Mencari Perbedaan"]};
+const AGEX=[["Cari Kata","Teka-Teki Silang","Susun Kata","Menulis Kata","Tambah & Kurang","Mengenal Waktu","Koding","Benar atau Salah","Urutkan Cerita","Jigsaw & Konstruksi"],["Cari Kata","Teka-Teki Silang","Susun Kata","Tambah & Kurang","Mengenal Waktu"],["Mengenal Waktu"],[]],CAP=[4,4,5,5],MAT=["Soal Tematik","Benar atau Salah","Urutkan Cerita","Cari Kata","Teka-Teki Silang","Mewarnai"];
+const names=()=>[...$$(".ak:checked").map(x=>x.value.split(" (")[0]),...($("#akl").checked?["Lainnya"]:[])];
+const totalItems=()=>{let t=0;$$(".ar").forEach(r=>{if(r.querySelector('input[type=checkbox]').checked)t+=Math.max(1,Math.min(30,Math.round(+r.querySelector(".cn").value)||1))});return t};
+function setActs(n,cn){$$(".ak").forEach(x=>{const r=x.closest(".ar");x.checked=n.includes(r.dataset.n);r.querySelector(".cn").value=cn[r.dataset.n]||1});$("#akl").checked=false;$("#akx").value="";$("#akc").value=1;syncUI()}
+function clearActs(){$$(".ak").forEach(x=>x.checked=false);$("#akl").checked=false;$("#akx").value="";$$(".cn").forEach(x=>x.value=1);syncUI()}
+function clearPg(){["gy","gi","idn","br","bd"].forEach(i=>$("#"+i).value="");$("#jml").value="";$("#brt").value="";$("#kunci").checked=false;$$(".bl").forEach(x=>x.checked=false);syncUI()}
+function recAct(){const A=ageIdx(),hasM=!!$("#mt").value.trim()||$("#mlamp").checked,cn={};let n;
+if(curPS>=0)n=PS[curPS][3].slice();else{const tm=$("#tm").value;if(!tm&&!hasM)return false;
+const og=tm&&tm!="__own"?($("#tm").selectedOptions[0].parentElement.label||""):"",base=hasM?MAT.concat(RG[og]||[]):(RG[og]||["Mewarnai","Berhitung","Soal Tematik","Mencari Perbedaan","Kreativitas & Seni"]);
+n=[...new Set(base)].filter(x=>!AGEX[A].includes(x)).slice(0,CAP[A]);if(!n.length)n=["Mewarnai"]}
+if(hasM)n.forEach(x=>{if(x=="Soal Tematik"||x=="Benar atau Salah")cn[x]=[1,2,2,3][A]});
+setActs(n,cn);return true}
+function recPg(){const A=ageIdx(),ps=curPS>=0?PS[curPS]:null,acts=names();if(!acts.length)return false;const tot=totalItems(),has=x=>acts.includes(x),gy=ps&&ps[5]?ps[5]:(tot>=7?"p":"b");
+$("#gy").value=gy;$("#gi").value=gy=="b"&&A==3?"flat":"chibi";$("#idn").value=["Nama","Nama","Nama & Kelas","Nama, Kelas & Tanggal"][A];$("#br").value="n";
+const by=ps?ps[4]>0:(acts.length>=2||tot>=2);$("#bd").value=by?"y":"n";$("#jml").value=by?(ps?ps[4]:Math.min(tot,Math.max(acts.length,Math.ceil(tot/3)))):"";
+$("#kunci").checked=by&&acts.some(x=>!FREE.has(x));
+$$(".bl").forEach(x=>{x.checked=gy=="b"&&(has("Profil Tokoh")||(has("Mewarnai")&&x.value.startsWith("Contoh Warna")))});syncUI();return true}
+function syncUI(){$("#tb").classList.toggle("on",$("#tm").value=="__own");$("#blk").classList.toggle("on",val("gy")=="b");$("#brb").classList.toggle("on",val("br")=="y");$("#bdb").classList.toggle("on",val("bd")=="y");
+$$(".ar").forEach(r=>{r.querySelector(".cn").hidden=!r.querySelector("input[type=checkbox]").checked});$("#mmode").textContent=$("#mlamp").checked?"Mode lampiran file":"Mode sisipkan teks (\u00b13.000 karakter)"}
+const PGID=/^(gy|gi|idn|br|brt|bd|jml|kunci)$/;
+document.addEventListener("input",e=>{const t=e.target,id=t.id||"",cl=t.classList;RV={};
+if(t!==document){const isAct=!!cl&&(cl.contains("ak")||cl.contains("cn"))||id=="akl"||id=="akx",isPg=PGID.test(id)||(!!cl&&cl.contains("bl")),isTU=id=="tm"||id=="tema"||id=="usia",isM=id=="mt"||id=="mlamp";
+if(isAct)aia.checked=false;if(isPg)aip.checked=false;if(isTU){curPS=-1;$("#pst").value=""}
+if(aia.checked&&(isTU||isM))recAct();if(aip.checked&&(isAct||isTU||isM))recPg()}
+syncUI();cgSync();build()});
+aia.onchange=()=>{if(aia.checked){if(recAct()){$("#aih").textContent="";if(aip.checked)recPg()}else{aia.checked=false;$("#aih").textContent="Pilih paket, tema, atau isi materi dulu agar AI bisa merekomendasikan."}}else{clearActs();$("#aih").textContent=""}document.dispatchEvent(new Event("input"))};
+aip.onchange=()=>{if(aip.checked){if(recPg())$("#aiph").textContent="";else{aip.checked=false;$("#aiph").textContent="Pilih jenis aktivitas dulu agar AI bisa merekomendasikan."}}else{clearPg();$("#aiph").textContent=""}document.dispatchEvent(new Event("input"))};
+$("#pst").onchange=()=>{const v=$("#pst").value;if(v===""){curPS=-1;return}curPS=+v;const p=PS[curPS];$("#tm").value=p[1];$("#usia").selectedIndex=p[2]+1;recAct();aia.checked=true;$("#aih").textContent="";recPg();aip.checked=true;$("#aiph").textContent="";document.dispatchEvent(new Event("input"))};
+/* ===== Materi sumber: TXT, DOCX (tanpa library), PDF (pdf.js dari cdnjs) ===== */
+const mt=$("#mt"),mf=$("#mf");
+async function docx(f){const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer);let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw new Error("File DOCX tidak valid");
+const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+for(let i=0;i<n;i++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));
+if(name=="word/document.xml"){const d=b.subarray(lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true));const dd=d.subarray(0,cs),raw=m==0?dd:new Uint8Array(await new Response(new Blob([dd]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()),x=new TextDecoder().decode(raw);
+return(x.match(/<w:p[ >][\s\S]*?<\/w:p>/g)||[]).map(q=>(q.match(/<w:t[^>]*>[^<]*<\/w:t>|<w:tab\/>|<w:br\/>/g)||[]).map(t=>t=="<w:tab/>"?"\t":t=="<w:br/>"?"\n":t.replace(/<[^>]+>/g,"")).join("")).join("\n").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&")}
+p+=46+nl+xl+cl}throw new Error("Isi DOCX tidak ditemukan")}
+const PDFB="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/",loadJs=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>no(new Error("Pembaca PDF tidak dapat dimuat (butuh internet). Salin teks PDF ke kotak materi."));document.head.appendChild(s)});
+async function pdf(f){if(!window.pdfjsLib){await loadJs(PDFB+"pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=PDFB+"pdf.worker.min.js"}
+const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let t="";for(let i=1;i<=Math.min(d.numPages,40);i++){const c=await(await d.getPage(i)).getTextContent();t+=c.items.map(x=>x.str+(x.hasEOL?"\n":" ")).join("")+"\n\n"}return t}
+const readFile=f=>{const n=f.name.toLowerCase();if(n.endsWith(".txt"))return f.text();if(n.endsWith(".docx"))return docx(f);if(n.endsWith(".pdf"))return pdf(f);throw new Error("Format tidak didukung. Gunakan DOCX, PDF, atau TXT.")};
+$("#mfb").onclick=()=>mf.click();
+$("#mdel").onclick=()=>{mt.value="";mf.value="";$("#mfn").textContent="";mt.dispatchEvent(new Event("input",{bubbles:true}))};
+mf.onchange=async()=>{const f=mf.files[0];if(!f)return;$("#mfn").textContent="Membaca "+f.name+"...";
+try{const t=(await readFile(f)).replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();if(t.length<20)throw new Error("tidak ada teks yang terbaca (mungkin PDF hasil scan). Gunakan mode lampiran file atau salin teksnya.");mt.value=t;$("#mfn").textContent=`${f.name} \u00b7 ${t.length.toLocaleString("id-ID")} karakter`}catch(e){$("#mfn").textContent="Gagal: "+e.message}
+mt.dispatchEvent(new Event("input",{bubbles:true}))};
+syncUI();build();shw();
 </script>
 </body>
 </html>

@@ -1,25 +1,38 @@
 GENERATOR PROMPT WORKSHEET ANAK - PAKET GITHUB PAGES
 
-Isi paket:
+ISI PAKET
 - index.template.html : sumber halaman (berisi penanda alamat situs untuk pratinjau WhatsApp)
-- index.html          : hasil jadi (dibuat ulang otomatis oleh deploy-github.bat)
-- Mafaza_GP.png       : logo (transparan). Dipakai di kiri atas halaman, ikon tab browser, dan pratinjau WhatsApp
+- index.html          : hasil jadi (dibuat ulang otomatis oleh file .bat)
+- Mafaza_GP.png       : logo transparan (halaman, ikon tab browser, pratinjau WhatsApp)
 - Mafaza_GP_asli.png  : logo ukuran asli (arsip, tidak dipakai situs)
-- deploy-github.bat   : skrip upload ke GitHub dan aktifkan Pages
+- deploy-github.bat   : PEMASANGAN PERTAMA: membuat repository baru dan mengaktifkan Pages
+- update-github.bat   : MEMPERBARUI repository yang SUDAH ADA di GitHub
 - .nojekyll           : agar GitHub Pages menayangkan file apa adanya
 
-Cara pakai:
-1. Ekstrak semua isi zip ke satu folder (jangan pisahkan file).
-2. Pasang Git (https://git-scm.com/download/win). Opsional: GitHub CLI (https://cli.github.com) untuk mode otomatis.
-3. Klik dua kali deploy-github.bat, isi username GitHub dan nama repository.
-   Skrip otomatis mengisi alamat situs ke tag pratinjau (og:image) di index.html.
-4. Mode otomatis (ada GitHub CLI): repository dibuat dan Pages diaktifkan sendiri.
-   Mode manual: buat repository kosong di github.com/new, lalu ikuti petunjuk di layar.
-5. Situs aktif di https://USERNAME.github.io/NAMA-REPO/ dalam 1-3 menit.
+A. MEMPERBARUI SITUS YANG SUDAH ADA (update-github.bat)
+1. Ekstrak seluruh isi zip ke satu folder (jangan pisahkan file).
+2. Pasang Git bila belum ada: https://git-scm.com/download/win
+3. Klik dua kali update-github.bat.
+4. Pertama kali, ketik repository kamu: USERNAME/NAMA-REPO (atau alamat lengkap github.com). Berikutnya nama repository diingat di .deploy.cfg.
+5. Skrip akan: mengunduh isi repository, menyalin file terbaru, mengisi alamat pratinjau WhatsApp, lalu mengirim (push) ke GitHub.
+   - Saat pertama kali, jendela login GitHub bisa muncul. Akun harus punya izin menulis ke repository.
+   - File lain di repository (mis. README milikmu) tidak dihapus.
+   - Jika tidak ada perubahan, skrip berhenti dengan pesan "Tidak ada perubahan".
+   - Riwayat lama tetap tersimpan di GitHub (Commits), jadi versi sebelumnya bisa dikembalikan.
+6. Tunggu 1-3 menit, lalu buka situs dan tekan Ctrl+F5 agar tidak memakai cache lama.
+Catatan: jika folder ekstrak ini sudah berupa repository git (ada folder .git), skrip memakainya langsung.
 
-Pratinjau WhatsApp:
+B. PEMASANGAN PERTAMA (deploy-github.bat)
+1. Ekstrak zip, klik dua kali deploy-github.bat, isi username GitHub dan nama repository.
+2. Ada GitHub CLI (https://cli.github.com): repository dibuat dan Pages diaktifkan otomatis.
+   Tanpa GitHub CLI: buat repository kosong (Public) di github.com/new, lalu ikuti petunjuk di layar.
+3. Situs aktif di https://USERNAME.github.io/NAMA-REPO/ dalam 1-3 menit.
+
+PRATINJAU WHATSAPP
 - Judul: Mafaza GP - Generator Prompt. Deskripsi: Generator Prompt Komik Anak. Gambar: Mafaza_GP.png.
-- WhatsApp menyimpan pratinjau lama. Jika belum berubah, kirim link dengan tambahan ?v=2 di belakangnya.
-- Gambar pratinjau harus bisa dibuka publik, jadi repository harus Public.
+- WhatsApp menyimpan pratinjau lama. Jika belum berubah, kirim link dengan tambahan ?v=3 di belakangnya.
+- Repository harus Public agar WhatsApp bisa membaca gambarnya.
 
-Untuk update: ubah index.template.html (bukan index.html), lalu jalankan lagi deploy-github.bat.
+PENTING
+- Ubah index.template.html (bukan index.html) bila ingin mengedit sendiri; index.html dibuat ulang oleh file .bat.
+- Materi PDF dibaca dengan pdf.js yang dimuat dari internet saat dipakai; DOCX dan TXT dibaca langsung di browser.

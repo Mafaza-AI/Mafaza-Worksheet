@@ -354,7 +354,7 @@ $("#cgt").innerHTML=ts.map(t=>`<option value="${t}">${CGN[t]}</option>`).join(""
 $("#cgtl").style.display=ts.length>1?"":"none";cgUI();cgGen()}
 cgSync();
 
-const VID="KZ8uK8YmZDI",vp=$("#vp"),vf=$(".vf"),OKP=/^https?:$/.test(location.protocol);
+const VID="bI2U0KT3ZPA",vp=$("#vp"),vf=$(".vf"),OKP=/^https?:$/.test(location.protocol);
 const VMSG='<p class="vmsg">Video tutorial hanya dapat diputar saat halaman dibuka lewat alamat web (misalnya GitHub Pages), bukan dari pratinjau atau file lokal.</p>';
 function vset(st){vp.dataset.s=st;$("#vz").title=st=="x"?"Kembalikan ukuran":"Perbesar";if(st=="s"){vf.innerHTML="";return}
 if(!vf.firstChild)vf.innerHTML=OKP?`<iframe src="https://www.youtube-nocookie.com/embed/${VID}?autoplay=1&rel=0&playsinline=1" title="Video Tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:VMSG}
